@@ -3,10 +3,8 @@
 .DS_Store
 
 # Project
-bin/
-dist/
-covdatafiles/
+.build/
+.task/
 
 vendor/
-coverage.out
 .vscode/launch.json
