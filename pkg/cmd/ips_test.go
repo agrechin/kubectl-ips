@@ -10,6 +10,8 @@ import (
 	"k8s.io/cli-runtime/pkg/genericiooptions"
 )
 
+const kubeSystemNamespace = "kube-system"
+
 func TestNewIPsOptions(t *testing.T) {
 	streams := genericiooptions.NewTestIOStreamsDiscard()
 	options := cmd.NewIPsOptions(streams)
@@ -43,8 +45,8 @@ func TestIPsOptionsComplete(t *testing.T) {
 		},
 		"specific namespace": {
 			args:          []string{},
-			flagNamespace: "kube-system",
-			expectedNS:    "kube-system",
+			flagNamespace: kubeSystemNamespace,
+			expectedNS:    kubeSystemNamespace,
 			expectedAllNS: false,
 		},
 		"all namespaces": {
@@ -55,7 +57,7 @@ func TestIPsOptionsComplete(t *testing.T) {
 		},
 		"all namespaces overrides specific": {
 			args:          []string{},
-			flagNamespace: "kube-system",
+			flagNamespace: kubeSystemNamespace,
 			flagAllNS:     true,
 			expectedNS:    "",
 			expectedAllNS: true,

@@ -28,10 +28,10 @@ go install github.com/agrechin/kubectl-ips/cmd/kubectl-ips@latest
 ```shell
 git clone https://github.com/agrechin/kubectl-ips.git
 cd kubectl-ips
-make build
+task build
 ```
 
-Then copy the `bin/kubectl-ips` file to a directory in your `PATH`.
+Building requires [Task](https://taskfile.dev). Then copy the `.build/bin/kubectl-ips` file to a directory in your `PATH`.
 
 ## Usage
 
@@ -176,28 +176,54 @@ Key features of the implementation:
 ## Requirements
 
 * `kubectl` installed and configured
-* Go 1.24+ (for building from source)
+* Go 1.27+ (for building from source)
 * Access to a Kubernetes cluster
 * Appropriate RBAC permissions to list pods
 
 ## Development
 
+Development tasks are defined in `Taskfile.yaml` and run with [Task](https://taskfile.dev). Linting and security checks need [golangci-lint](https://golangci-lint.run) v2 and [govulncheck](https://pkg.go.dev/golang.org/x/vuln/cmd/govulncheck) on your `PATH`.
+
+List all tasks:
+
+```shell
+task --list
+```
+
 Run tests:
 
 ```shell
-make test
+task test
 ```
 
 Format code:
 
 ```shell
-make format
+task format
 ```
 
 Run linter:
 
 ```shell
-make lint
+task lint
+```
+
+Run security checks (gosec and govulncheck for every target platform):
+
+```shell
+task security
+```
+
+Run the full CI gate (lint, tests, race tests, security checks, build):
+
+```shell
+task check
+```
+
+Run `task check` automatically before every push:
+
+```shell
+task hooks:install
 ```
 
 ## Cleanup
