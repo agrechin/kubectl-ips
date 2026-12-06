@@ -10,6 +10,14 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
+const (
+	noneValue    = "<none>"
+	unknownValue = "<unknown>"
+	appLabel     = "app"
+	appName      = "nginx"
+	nodeName     = "worker-1"
+)
+
 func TestFormatPodAge(t *testing.T) {
 	tests := map[string]struct {
 		pod      *corev1.Pod
@@ -17,9 +25,7 @@ func TestFormatPodAge(t *testing.T) {
 	}{
 		"pod with creation timestamp": {
 			pod: &corev1.Pod{
-				ObjectMeta: metav1.ObjectMeta{
-					CreationTimestamp: metav1.NewTime(time.Now().Add(-2 * time.Hour)),
-				},
+				CreationTimestamp: metav1.NewTime(time.Now().Add(-2 * time.Hour)),
 			},
 			expected: "120m",
 		},
@@ -27,14 +33,14 @@ func TestFormatPodAge(t *testing.T) {
 			pod: &corev1.Pod{
 				ObjectMeta: metav1.ObjectMeta{},
 			},
-			expected: "<unknown>",
+			expected: unknownValue,
 		},
 	}
 
 	for name, tc := range tests {
 		t.Run(name, func(t *testing.T) {
 			result := cmd.FormatPodAge(tc.pod)
-			if tc.expected == "<unknown>" {
+			if tc.expected == unknownValue {
 				assert.Equal(t, tc.expected, result)
 			} else {
 				assert.Contains(t, result, "m")
@@ -82,9 +88,7 @@ func TestFormatPodStatus(t *testing.T) {
 		},
 		"terminating pod": {
 			pod: &corev1.Pod{
-				ObjectMeta: metav1.ObjectMeta{
-					DeletionTimestamp: &metav1.Time{Time: time.Now()},
-				},
+				DeletionTimestamp: &metav1.Time{Time: time.Now()},
 				Status: corev1.PodStatus{
 					Phase: corev1.PodRunning,
 				},
@@ -201,15 +205,15 @@ func TestFormatLabels(t *testing.T) {
 	}{
 		"no labels": {
 			labels:   map[string]string{},
-			expected: "<none>",
+			expected: noneValue,
 		},
 		"single label": {
-			labels:   map[string]string{"app": "nginx"},
+			labels:   map[string]string{appLabel: appName},
 			expected: "app=nginx",
 		},
 		"multiple labels": {
 			labels: map[string]string{
-				"app":     "nginx",
+				appLabel:  appName,
 				"version": "1.0",
 			},
 			expected: "app=nginx,version=1.0",
@@ -237,16 +241,16 @@ func TestGetNodeName(t *testing.T) {
 		"pod with node": {
 			pod: &corev1.Pod{
 				Spec: corev1.PodSpec{
-					NodeName: "worker-1",
+					NodeName: nodeName,
 				},
 			},
-			expected: "worker-1",
+			expected: nodeName,
 		},
 		"pod without node": {
 			pod: &corev1.Pod{
 				Spec: corev1.PodSpec{},
 			},
-			expected: "<none>",
+			expected: noneValue,
 		},
 	}
 

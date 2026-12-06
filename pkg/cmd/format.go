@@ -2,6 +2,7 @@ package cmd
 
 import (
 	"fmt"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -14,6 +15,9 @@ import (
 const (
 	noneValue    = "<none>"
 	unknownValue = "<unknown>"
+
+	// columnTypeString is the OpenAPI type of every table column.
+	columnTypeString = "string"
 )
 
 // FormatPodAge returns the age of the pod in human-readable format.
@@ -80,10 +84,10 @@ func checkMainContainers(pod *corev1.Pod, currentReason string) string {
 	reason := currentReason
 	hasRunning := false
 
-	for i := len(pod.Status.ContainerStatuses) - 1; i >= 0; i-- {
-		container := pod.Status.ContainerStatuses[i]
+	for i := range slices.Backward(pod.Status.ContainerStatuses) {
+		container := &pod.Status.ContainerStatuses[i]
 
-		newReason := getContainerReason(&container)
+		newReason := getContainerReason(container)
 		if newReason != "" {
 			reason = newReason
 		}
@@ -209,22 +213,22 @@ func makeTableHeaders(showNamespace, wide, showLabels bool) []metav1.TableColumn
 	if showNamespace {
 		columns = append(columns, metav1.TableColumnDefinition{
 			Name: "NAMESPACE",
-			Type: "string",
+			Type: columnTypeString,
 		})
 	}
 
 	columns = append(columns,
 		metav1.TableColumnDefinition{
 			Name: "NAME",
-			Type: "string",
+			Type: columnTypeString,
 		},
 		metav1.TableColumnDefinition{
 			Name: "IP",
-			Type: "string",
+			Type: columnTypeString,
 		},
 		metav1.TableColumnDefinition{
 			Name: "STATUS",
-			Type: "string",
+			Type: columnTypeString,
 		},
 	)
 
@@ -232,17 +236,17 @@ func makeTableHeaders(showNamespace, wide, showLabels bool) []metav1.TableColumn
 		columns = append(columns,
 			metav1.TableColumnDefinition{
 				Name:     "READY",
-				Type:     "string",
+				Type:     columnTypeString,
 				Priority: 1,
 			},
 			metav1.TableColumnDefinition{
 				Name:     "RESTARTS",
-				Type:     "string",
+				Type:     columnTypeString,
 				Priority: 1,
 			},
 			metav1.TableColumnDefinition{
 				Name:     "NODE",
-				Type:     "string",
+				Type:     columnTypeString,
 				Priority: 1,
 			},
 		)
@@ -250,13 +254,13 @@ func makeTableHeaders(showNamespace, wide, showLabels bool) []metav1.TableColumn
 
 	columns = append(columns, metav1.TableColumnDefinition{
 		Name: "AGE",
-		Type: "string",
+		Type: columnTypeString,
 	})
 
 	if showLabels {
 		columns = append(columns, metav1.TableColumnDefinition{
 			Name:     "LABELS",
-			Type:     "string",
+			Type:     columnTypeString,
 			Priority: 1,
 		})
 	}
