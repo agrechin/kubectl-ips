@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/andreygrechin/kubectl-ips/pkg/cmd"
+	"github.com/agrechin/kubectl-ips/pkg/cmd"
 	"github.com/stretchr/testify/assert"
 	corev1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"

@@ -1,4 +1,4 @@
-module github.com/andreygrechin/kubectl-ips
+module github.com/agrechin/kubectl-ips
 
 go 1.25.4
 

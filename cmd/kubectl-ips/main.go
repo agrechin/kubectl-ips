@@ -3,7 +3,7 @@ package main
 import (
 	"os"
 
-	"github.com/andreygrechin/kubectl-ips/pkg/cmd"
+	"github.com/agrechin/kubectl-ips/pkg/cmd"
 	"github.com/spf13/pflag"
 	"k8s.io/cli-runtime/pkg/genericiooptions"
 )

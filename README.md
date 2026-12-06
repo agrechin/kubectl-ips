@@ -20,13 +20,13 @@ This plugin serves as both a useful tool for cluster administrators and develope
 ### From Source
 
 ```shell
-go install github.com/andreygrechin/kubectl-ips/cmd/kubectl-ips@latest
+go install github.com/agrechin/kubectl-ips/cmd/kubectl-ips@latest
 ```
 
 ### Manual Build
 
 ```shell
-git clone https://github.com/andreygrechin/kubectl-ips.git
+git clone https://github.com/agrechin/kubectl-ips.git
 cd kubectl-ips
 make build
 ```
@@ -205,5 +205,5 @@ make lint
 You can "uninstall" this plugin from kubectl by simply removing it from your PATH. In case of using "go install", you can also run:
 
 ```shell
-go clean -i github.com/andreygrechin/kubectl-ips/cmd/kubectl-ips
+go clean -i github.com/agrechin/kubectl-ips/cmd/kubectl-ips
 ```
