@@ -12,6 +12,8 @@ linters:
     - depguard
     - gochecknoglobals
     - exhaustruct
+    - exhaustruct_v5
+    - gomodguard
     - ireturn
     - wsl
     - varnamelen
@@ -35,7 +37,9 @@ linters:
       locale: US
   exclusions:
     generated: lax
-    warn-unused: true
+    # Off because `--enable-only gosec` would report every rule for other
+    # linters as unused.
+    warn-unused: false
     # presets:
     #   - comments
     #   - common-false-positives
@@ -47,7 +51,7 @@ linters:
         text: "package-comments: should have a package comment"
       - linters:
           - noinlineerr
-        text: avoid inline error handling using `if err := ...; err != nil`; use plain assignment `err := ...`
+        text: avoid inline error handling using `if err :?= \.\.\.; err != nil`
       - linters:
           - wsl_v5
         text: "missing whitespace above this line"
