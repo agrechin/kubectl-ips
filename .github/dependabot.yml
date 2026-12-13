@@ -1,11 +1,14 @@
 ---
 version: 2
 
+# Security updates only: open-pull-requests-limit 0 disables scheduled version updates,
+# while Dependabot security updates still open PRs using the settings below.
 updates:
   # Actions are pinned to commit SHAs, which git and Go tooling cannot see.
   # Dependabot understands the `# vX.Y.Z` comment convention and rewrites both
   # the SHA and the comment together, so pins never drift from their labels.
   - package-ecosystem: github-actions
+    open-pull-requests-limit: 0
     directory: /
     schedule:
       interval: quarterly
